@@ -1,72 +1,106 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>xconfig</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xconfig | IT Engineer</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <header>
-        <nav>
-            <h1>xconfig</h1>
-            <ul>
-                <li><a href="#home">Главная</a></li>
-                <li><a href="#about">Обо мне</a></li>
-                <li><a href="#projects">Проекты</a></li>
-                <li><a href="#contact">Контакты</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <section id="home" class="hero">
-        <div class="container">
-            <h2>Привет, я IT-специалист</h2>
-            <p>Системный администратор, разработчик, Docker & DevOps</p>
-            <a href="#projects" class="btn">Мои проекты</a>
+<nav>
+    <h2>&lt;xconfig/&gt;</h2>
+    <div>
+        <a href="#about">Обо мне</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакты</a>
+    </div>
+</nav>
+
+<section class="hero fade-in">
+    <h1>IT Engineer & Developer</h1>
+    <p>Разрабатываю масштабируемые веб-системы, автоматизирую процессы и создаю архитектурно чистые решения.</p>
+    <button class="btn" onclick="scrollToProjects()">Смотреть проекты</button>
+</section>
+
+<section id="about" class="section reveal">
+    <h1>Обо мне</h1>
+    <div class="grid">
+        <div class="card">
+            <h3>Backend</h3>
+            <p>API, базы данных, микросервисы, производительность.</p>
         </div>
-    </section>
-
-    <section id="about" class="about">
-        <div class="container">
-            <h2>Обо мне</h2>
-            <p><center>Работаю с Debian серверами, Docker, n8n автоматизацией и сетями. Люблю open source и DIY электронику.</center></p>
+        <div class="card">
+            <h3>Frontend</h3>
+            <p>Современный UI, SPA, адаптивная архитектура.</p>
         </div>
-    </section>
-
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2>Проекты</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>Docker Серверы</h3>
-                    <p>Мультисерверная инфраструктура с VPN</p>
-                </div>
-                <div class="card">
-                    <h3>n8n Автоматизация</h3>
-                    <p>Workflows для повседневных задач</p>
-                </div>
-                <div class="card">
-                    <h3>Сетевые Решения</h3>
-                    <p>DNS, IPv6, роутинг и безопасность</p>
-                </div>
-            </div>
+        <div class="card">
+            <h3>DevOps</h3>
+            <p>CI/CD, Docker, автоматизация инфраструктуры.</p>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Контакты</h2>
-            <p>Краснодар | GitLab/Debian/Docker</p>
-            <div class="social">
-                <a href="https://gitlab.com/xconfig">GitLab</a>
-                <a href="mailto:al1en.aka4@gmail.com">Email</a>
-            </div>
+<section id="projects" class="section reveal">
+    <h1>Проекты</h1>
+    <div class="grid">
+        <div class="card">
+            <h3>Project Alpha</h3>
+            <p>High-performance web service.</p>
         </div>
-    </section>
+        <div class="card">
+            <h3>Project Beta</h3>
+            <p>Automation platform with integrations.</p>
+        </div>
+        <div class="card">
+            <h3>Project Gamma</h3>
+            <p>Scalable infrastructure solution.</p>
+        </div>
+    </div>
+</section>
 
-    <footer>
-        <p>&copy; 2026 xconfig. Сделано на GitHub Pages</p>
-    </footer>
+<section id="contact" class="section reveal">
+    <h1>Контакты</h1>
+    <div class="card contact-card">
+        <p>Email: 
+            <a href="mailto:al1en.aka4@gmail.com"" class="contact-link">
+                al1en.aka4@gmail.com
+            </a>
+        </p>
+
+        <p>GitHub: 
+            <a href="https://github.com/xconfig" 
+               target="_blank" 
+               class="contact-link">
+                https://github.com/xconfig
+            </a>
+        </p>
+    </div>
+</section>
+
+<footer>
+© 2026 xconfig
+</footer>
+
+<script>
+function scrollToProjects(){
+    document.getElementById("projects").scrollIntoView({behavior:"smooth"});
+}
+
+function revealOnScroll() {
+    const reveals = document.querySelectorAll(".reveal");
+    reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        if(elementTop < windowHeight - 100){
+            el.classList.add("active");
+        }
+    });
+}
+window.addEventListener("scroll", revealOnScroll);
+</script>
+
 </body>
 </html>
